@@ -1,0 +1,24 @@
+const buttonVariants = {
+  primary: "bg-amber-500",
+  danger: "bg-red-500",
+  secondary: "bg-white",
+};
+
+export function Button({ children, className, variant = "primary", ...props }) {
+  const variantClassNames = buttonVariants[variant];
+
+  return (
+    <button
+      className={[
+        "text-black cursor-pointer brutalism-border inline-flex justify-center items-center py-1.5 px-4 gap-2 font-medium min-h-11 no-underline disabled:opacity-65 disabled:cursor-not-allowed",
+        variantClassNames,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
