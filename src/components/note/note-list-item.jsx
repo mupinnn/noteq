@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { showFormattedDate } from "../utils";
-import { Button } from "./ui/button";
-import { Dialog } from "./ui/dialog";
-import { useToggle } from "../hooks/use-toggle";
+import { showFormattedDate } from "../../utils";
+import { Button } from "../ui/button";
+import { Dialog } from "../ui/dialog";
+import { useToggle } from "../../hooks/use-toggle";
 
 export function NoteListItem({ note, onArchive, onDelete, onActivate }) {
   const [showConfirmDeleteDialog, toggleConfirmDeleteDialog] = useToggle();

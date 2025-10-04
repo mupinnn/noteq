@@ -1,3 +1,14 @@
+import { NoteList } from "../components/note/note-list";
+
 export function ArchivePage() {
-  return <h1>Arsip</h1>;
+  return (
+    <NoteList
+      type="archived"
+      emptyMessageProps={{
+        title: "Belum ada arsip catatan.",
+        description:
+          "Tambahkan arsip dengan menekan tombol 'arsipkan' pada tiap catatan.",
+      }}
+    />
+  );
 }
