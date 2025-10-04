@@ -1,24 +1,19 @@
-import { useNavigate } from "react-router-dom";
-import { RiArrowLeftLine } from "react-icons/ri";
-import { Button } from "../components/ui/button";
+import { RiArrowLeftLine, RiQuestionMark } from "react-icons/ri";
+import { NavLinkButton } from "../components/ui/nav-link-button";
 
 export function NotFoundPage() {
-  const navigate = useNavigate();
-
   return (
-    <section className="flex flex-col gap-4 items-center">
+    <section className="flex flex-col gap-4 items-center justify-center py-8 sm:py-20">
+      <RiQuestionMark className="size-20" />
+
       <p className="font-bold text-center">
         Halaman yang kamu cari tidak ditemukan.
       </p>
 
-      <Button
-        variant="secondary"
-        onClick={() => navigate("/")}
-        className="w-fit"
-      >
+      <NavLinkButton to="/">
         <RiArrowLeftLine />
         Kembali ke Beranda
-      </Button>
+      </NavLinkButton>
     </section>
   );
 }
