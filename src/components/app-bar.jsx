@@ -13,14 +13,17 @@ export function AppBar() {
 
       <div className="flex items-center gap-4">
         <Button variant="secondary">
+          <span className="sr-only">Change language to Bahasa Indonesia</span>
           <RiEarthLine />
           (EN)
         </Button>
         <Button variant="secondary">
+          <span className="sr-only">Change theme to dark</span>
           <RiSunLine />
         </Button>
         {user && (
           <Button variant="secondary" onClick={logout}>
+            <span className="sr-only">Logout</span>
             <RiLogoutBoxLine />
           </Button>
         )}

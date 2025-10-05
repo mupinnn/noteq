@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-export function useAsync(asyncFn) {
-  const [data, setData] = useState(null);
+export function useAsync(asyncFn, { initialData = null } = {}) {
+  const [data, setData] = useState(initialData);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
