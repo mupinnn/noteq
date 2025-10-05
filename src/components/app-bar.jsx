@@ -1,10 +1,15 @@
-import { RiEarthLine, RiSunLine } from "react-icons/ri";
+import { RiEarthLine, RiSunLine, RiLogoutBoxLine } from "react-icons/ri";
 import { Button } from "./ui/button";
+import { useAuth } from "../hooks/use-auth";
 
 export function AppBar() {
+  const { user, logout } = useAuth();
+
   return (
-    <header className="bg-amber-600 brutalism-border p-4 flex items-center justify-between gap-4">
-      <h1 className="font-sans text-2xl  font-bold">NoteQ</h1>
+    <header className="bg-amber-600 brutalism-border p-4 flex flex-wrap items-center justify-between gap-4">
+      <h1 className="font-sans text-2xl  font-bold">
+        NoteQ {user ? `(${user.name})` : null}
+      </h1>
 
       <div className="flex items-center gap-4">
         <Button variant="secondary">
@@ -14,6 +19,11 @@ export function AppBar() {
         <Button variant="secondary">
           <RiSunLine />
         </Button>
+        {user && (
+          <Button variant="secondary" onClick={logout}>
+            <RiLogoutBoxLine />
+          </Button>
+        )}
       </div>
     </header>
   );
